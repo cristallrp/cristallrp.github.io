@@ -1,0 +1,15 @@
+{
+  "project": "CRISTALL RP",
+  "version": "0.1.0",
+  "status": "development",
+  "files": {
+    "launcher": {
+      "version": "0.1.0",
+      "url": ""
+    },
+    "game": {
+      "version": "0.1.0",
+      "url": ""
+    }
+  }
+}
