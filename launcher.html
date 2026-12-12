@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRISTALL RP Launcher</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:#050b15;color:white;font-family:Arial,sans-serif;
+ height:100vh;overflow:hidden;display:flex;
+ align-items:center;justify-content:center;
+}
+.app{
+ width:96vw;height:94vh;max-width:950px;max-height:470px;
+ min-height:300px;padding:17px 22px;
+ background:linear-gradient(135deg,#102b47,#07101e 75%);
+ border:1px solid #287bb5;border-radius:17px;
+ box-shadow:0 0 35px #087bce45;
+ display:flex;flex-direction:column;position:relative;
+}
+header{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:12px;letter-spacing:4px;color:#5bc2ff;font-weight:bold}
+.nick{margin-top:7px;padding:7px 10px;display:inline-block;
+ background:#102b46;border:1px solid #287bb5;border-radius:7px;
+ cursor:pointer;font-size:13px}
+button{
+ background:linear-gradient(135deg,#1765a0,#103252);
+ border:1px solid #318bd0;border-radius:8px;
+ color:white;padding:10px 13px;font-weight:bold;font-size:11px;
+ cursor:pointer
+}
+.tools{display:flex;gap:8px}
+.main{flex:1;display:flex;align-items:center;gap:23px}
+.server{
+ width:35%;padding:22px;border-radius:13px;
+ background:linear-gradient(145deg,#153b60,#091a2d);
+ border:1px solid #287bb5
+}
+.server h2{font-size:27px;letter-spacing:4px}
+.server p{font-size:11px;color:#a6bfd6;margin-top:8px}
+.online{font-size:12px;color:#55e69b;margin-top:16px}
+.info{flex:1}
+.tag{color:#55baff;font-size:11px;letter-spacing:5px;margin-bottom:12px}
+h1{font-size:clamp(23px,4vw,39px);line-height:1.12}
+.info p{font-size:12px;color:#9db5ca;margin-top:12px;line-height:1.5}
+.bottom{border-top:1px solid #24415f;padding-top:11px}
+.ready{font-size:11px;color:#69c7ff;margin-bottom:8px}
+.bars{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.barlabel{display:flex;justify-content:space-between;color:#a8bed2;font-size:10px}
+.track{height:5px;background:#172e45;border-radius:8px;margin-top:5px}
+.fill{height:100%;width:0;background:#38adff}
+.actionsbottom{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.note{font-size:9px;color:#718ca6}
+.modal{
+ display:none;position:absolute;inset:0;z-index:5;
+ background:#020812ee;border-radius:17px;
+ align-items:center;justify-content:center;padding:15px
+}
+.panel{
+ width:min(380px,100%);padding:20px;border-radius:14px;
+ background:#142e49;border:1px solid #2784c6
+}
+.panel h2{font-size:18px;margin-bottom:16px}
+.panel input[type=text]{
+ width:100%;padding:12px;margin:9px 0 14px;
+ color:white;background:#071525;border:1px solid #2877ad;border-radius:7px
+}
+.row{display:flex;justify-content:space-between;align-items:center;
+ padding:13px 0;border-top:1px solid #29445f;font-size:12px}
+.switch{position:relative;width:48px;height:25px}
+.switch input{display:none}
+.slider{position:absolute;inset:0;background:#34495e;border-radius:25px;cursor:pointer}
+.slider:before{content:"";position:absolute;width:19px;height:19px;left:3px;top:3px;background:white;border-radius:50%;transition:.2s}
+.switch input:checked+.slider{background:#087ed0}
+.switch input:checked+.slider:before{transform:translateX(23px)}
+.panelbuttons{display:flex;gap:8px;margin-top:15px}
+.panelbuttons button{flex:1}
+#message{font-size:10px;color:#69c7ff;margin-top:10px}
+@media(orientation:portrait){
+ body:after{content:"ПОВЕРНИ ТЕЛЕФОН ГОРИЗОНТАЛЬНО";position:fixed;inset:0;background:#050b15;display:flex;align-items:center;justify-content:center;color:#65c5ff;z-index:20}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div>
+  <div class="logo">CRISTALL RP</div>
+  <div class="nick" id="nick" onclick="openNick()">Ivan_Petrov ✎</div>
+ </div>
+ <div class="tools">
+  <button onclick="openSettings()">⚙</button>
+  <button onclick="window.open('https://cristallrp.github.io/','_blank')">САЙТ ↗</button>
+ </div>
+</header>
+
+<div class="main">
+ <div class="server">
+  <h2>BLACK</h2>
+  <p>Основной сервер</p>
+  <div class="online">● Онлайн: скоро</div>
+ </div>
+ <div class="info">
+  <div class="tag">ТВОЯ НОВАЯ ИСТОРИЯ</div>
+  <h1>ТВОЙ МИР.<br>ТВОИ ПРАВИЛА.</h1>
+  <p>Выбери сервер и начни свою новую жизнь в CRISTALL RP.</p>
+ </div>
+</div>
+
+<div class="bottom">
+ <div class="ready">● Файлы готовы к загрузке</div>
+ <div class="bars">
+  <div><div class="barlabel"><span>Лаунчер</span><span id="p1">0%</span></div><div class="track"><div class="fill" id="f1"></div></div></div>
+  <div><div class="barlabel"><span>Игровые файлы</span><span id="p2">0%</span></div><div class="track"><div class="fill" id="f2"></div></div></div>
+ </div>
+ <div class="actionsbottom">
+  <span class="note">CRISTALL RP · ANDROID</span>
+  <button onclick="startDownload()">▶ НАЧАТЬ ЗАГРУЗКУ</button>
+ </div>
+</div>
+
+<div class="modal" id="nickModal">
+ <div class="panel">
+  <h2>ИЗМЕНИТЬ НИК</h2>
+  <input id="nickInput" type="text" maxlength="24" placeholder="Ivan_Petrov">
+  <div class="panelbuttons">
+   <button onclick="saveNick()">СОХРАНИТЬ</button>
+   <button onclick="closeModals()">ОТМЕНА</button>
+  </div>
+  <div id="message"></div>
+ </div>
+</div>
+
+<div class="modal" id="settingsModal">
+ <div class="panel">
+  <h2>НАСТРОЙКИ</h2>
+  <div class="row">
+   <span>Улучшенная графика (ENB)</span>
+   <label class="switch"><input type="checkbox" id="enb"><span class="slider"></span></label>
+  </div>
+  <div class="row">
+   <span>Проверка игровых файлов</span>
+   <button onclick="checkFiles()">ПРОВЕРИТЬ</button>
+  </div>
+  <div id="settingsMessage" style="font-size:10px;color:#69c7ff;margin-top:10px"></div>
+  <div class="panelbuttons"><button onclick="closeModals()">ЗАКРЫТЬ</button></div>
+ </div>
+</div>
+</div>
+
+<script>
+let currentNick=localStorage.getItem("cristall_nick")||"Ivan_Petrov";
+const nick=document.getElementById("nick");
+function showNick(){nick.textContent=currentNick+" ✎"}
+function openNick(){
+ document.getElementById("nickInput").value=currentNick;
+ document.getElementById("message").textContent="";
+ document.getElementById("nickModal").style.display="flex";
+}
+function saveNick(){
+ let v=document.getElementById("nickInput").value.trim();
+ if(!/^[A-Za-zА-Яа-яЁё0-9_]{3,24}$/.test(v)){
+ document.getElementById("message").textContent="Введите ник от 3 до 24 символов";
+ return;
+ }
+ currentNick=v;localStorage.setItem("cristall_nick",v);
+ showNick();closeModals();
+}
+function openSettings(){document.getElementById("settingsModal").style.display="flex"}
+function closeModals(){document.querySelectorAll(".modal").forEach(m=>m.style.display="none")}
+const enb=document.getElementById("enb");
+enb.checked=localStorage.getItem("cristall_enb")==="true";
+enb.onchange=()=>localStorage.setItem("cristall_enb",enb.checked);
+function checkFiles(){document.getElementById("settingsMessage").textContent="Проверка пока не подключена."}
+function startDownload(){
+ alert("Загрузка появится после подключения настоящих игровых файлов.");
+}
+showNick();
+</script>
+</body>
+</html>
