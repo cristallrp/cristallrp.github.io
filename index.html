@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRISTALL RP — Твоя новая история</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:#050912;color:#fff;font-family:Arial,sans-serif}
+a{text-decoration:none;color:inherit}
+
+header{
+ height:76px;padding:0 7%;
+ display:flex;align-items:center;justify-content:space-between;
+ background:#070d18;border-bottom:1px solid #183858;
+ position:relative;z-index:10;
+}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px;color:#39aaff}
+nav{display:flex;gap:28px;font-size:14px;color:#c5d5e8}
+nav a:hover{color:#42adff}
+.btn{
+ display:inline-block;padding:15px 25px;
+ background:linear-gradient(110deg,#0879df,#20aaff);
+ border-radius:4px;font-size:13px;font-weight:bold;
+ letter-spacing:1px;box-shadow:0 5px 25px #0879df44;
+ transition:.25s;
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 30px #0879df88}
+
+.hero{
+ min-height:650px;display:flex;align-items:center;padding:80px 9%;
+ background-image:
+ linear-gradient(90deg,rgba(3,8,18,.96) 0%,rgba(3,8,18,.72) 42%,rgba(3,8,18,.12) 100%),
+ linear-gradient(0deg,rgba(3,8,18,.65),transparent 55%),
+ url('https://raw.githubusercontent.com/ONEAS-hub/oneas-site-storage/refs/heads/main/img/product-carosel/30-2.jpg');
+ background-size:cover;background-position:center 55%;background-repeat:no-repeat;
+}
+.hero-content{max-width:650px}
+.eyebrow{color:#42aaff;letter-spacing:4px;font-size:12px;font-weight:bold;margin-bottom:22px}
+h1{font-size:clamp(43px,7vw,78px);line-height:.98;font-weight:900;margin-bottom:25px}
+h1 span{color:#39aaff}
+.hero p{color:#c3d0df;font-size:17px;line-height:1.7;margin-bottom:32px;max-width:520px}
+
+section{padding:90px 8%}
+.section-top{text-align:center;margin-bottom:45px}
+.section-top small{color:#36a7ff;letter-spacing:3px;font-weight:bold}
+h2{font-size:clamp(30px,5vw,46px);margin-top:13px}
+.section-top p{color:#8da2ba;margin-top:13px}
+
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.intro img{width:100%;height:350px;object-fit:cover;border-radius:7px;filter:brightness(.78)}
+.intro p{color:#aabbd0;line-height:1.8;margin-top:20px}
+
+.features{background:#080f1c}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.feature{
+ height:300px;position:relative;overflow:hidden;
+ border:1px solid #24496d;border-radius:8px;background:#101d2e;
+ transition:.3s;
+}
+.feature img{
+ width:100%;height:100%;object-fit:cover;
+ position:absolute;inset:0;transition:.5s;filter:brightness(.65);
+}
+.feature:hover img{transform:scale(1.07);filter:brightness(.85)}
+
+.feature:after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(0deg,#030914 0%,transparent 85%);
+ pointer-events:none;
+}
+.feature-content{position:absolute;z-index:2;left:23px;bottom:24px}
+.feature h3{font-size:24px;margin-bottom:9px}
+.feature p{color:#d0dcec;font-size:14px;line-height:1.5}
+
+.roles{background:radial-gradient(ellipse at 50% 0%,#102b49,#060b14 65%)}
+.roles-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.role-card{
+ height:340px;position:relative;overflow:hidden;
+ border:1px solid #23466c;border-radius:7px;background:#101d2b;
+}
+.role-card img{
+ width:100%;height:100%;object-fit:cover;
+ filter:brightness(.68);transition:.5s;
+}
+.role-card:hover img{transform:scale(1.06);filter:brightness(.85)}
+.role-card:after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(0deg,#020812 0%,transparent 75%);
+}
+.role-info{position:absolute;z-index:2;left:25px;bottom:24px}
+.role-info small{color:#49b4ff;letter-spacing:2px;font-size:11px;font-weight:bold}
+.role-info h3{font-size:27px;margin-top:8px}
+.role-info p{color:#c2d4e8;font-size:13px;margin-top:8px}
+
+.steps{background:#080f1b}
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{padding:28px;background:#101d2d;border:1px solid #1a3b5d;border-radius:6px}
+.step b{font-size:35px;color:#279fff}
+.step h3{margin:15px 0 10px}
+.step p{color:#9aadc3;line-height:1.6;font-size:14px}
+
+.download{text-align:center;background:linear-gradient(120deg,#06162a,#0b3155,#06101d)}
+.download p{color:#c2d4e7;margin:18px auto 30px;max-width:550px;line-height:1.7}
+
+footer{
+ padding:35px 8%;display:flex;justify-content:space-between;
+ gap:20px;flex-wrap:wrap;background:#03070d;color:#71849b;font-size:13px;
+}
+footer strong{color:#3faaff}
+
+@media(max-width:750px){
+ header{padding:0 5%;height:65px}
+ nav{display:none}
+ header .btn{padding:12px 14px;font-size:11px}
+ .hero{min-height:570px;padding:65px 7%;background-position:58% center}
+ section{padding:65px 6%}
+ .intro{grid-template-columns:1fr;gap:25px}
+ .intro img{height:260px}
+ .feature-grid,.steps-grid{grid-template-columns:1fr}
+ .feature{height:260px}
+ .roles-grid{grid-template-columns:1fr}
+ .role-card{height:290px}
+ footer{display:block;line-height:2}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">CRISTALL RP</div>
+ <nav>
+  <a href="#home">Главная</a>
+  <a href="#features">Возможности</a>
+  <a href="#roles">Роли</a>
+  <a href="#download">Скачать</a>
+ </nav>
+ <a class="btn" href="#download">НАЧАТЬ ИГРУ</a>
+</header>
+
+<div class="hero" id="home">
+ <div class="hero-content">
+  <div class="eyebrow">НОВАЯ РЕАЛЬНОСТЬ • ТВОЯ ИСТОРИЯ</div>
+  <h1>ЖИВИ СВОЕЙ<br><span>ИСТОРИЕЙ</span></h1>
+  <p>Огромный мир, настоящие игроки, автомобили, профессии и тысячи возможностей. Создай свою жизнь в мире CRISTALL RP.</p>
+  <a class="btn" href="#roles">ИССЛЕДОВАТЬ МИР</a>
+ </div>
+</div>
+
+<section class="intro">
+ <div>
+  <div class="eyebrow">ДОБРО ПОЖАЛОВАТЬ</div>
+  <h2>Это больше,<br>чем просто игра</h2>
+  <p>Выбирай свой путь, знакомься с другими игроками, покупай автомобили, работай, создавай бизнес и строй собственную историю в мире CRISTALL RP.</p>
+ </div>
+ <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1000&q=85" alt="Ночной город">
+</section>
+
+<section class="features" id="features">
+ <div class="section-top">
+  <small>ВОЗМОЖНОСТИ</small>
+  <h2>ТВОЙ МИР. ТВОИ ПРАВИЛА.</h2>
+  <p>Создавай собственную историю и выбирай, кем стать.</p>
+ </div>
+
+ <div class="feature-grid">
+
+  <div class="feature">
+   <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1000&q=85" alt="Автомобили">
+   <div class="feature-content">
+    <h3>Автомобили</h3>
+    <p>Выбирай машины, собирай коллекцию и исследуй город.</p>
+   </div>
+  </div>
+
+  <div class="feature">
+   <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1000&q=85" alt="Русские города">
+   <div class="feature-content">
+    <h3>Русские города</h3>
+    <p>Исследуй знакомые улицы, районы и красивые места России.</p>
+   </div>
+  </div>
+
+  <div class="feature">
+   <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1000&q=85" alt="Красивая графика">
+   <div class="feature-content">
+    <h3>Красивая графика</h3>
+    <p>Наслаждайся атмосферой города, освещением и реалистичным миром.</p>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<section class="roles" id="roles">
+ <div class="section-top">
+  <small>ВЫБИРАЙ СВОЙ ПУТЬ</small>
+  <h2>КЕМ ТЫ СТАНЕШЬ?</h2>
+  <p>Каждая роль — новая история в игровом мире.</p>
+ </div>
+
+ <div class="roles-grid">
+
+  <div class="role-card">
+   <img src="https://images.unsplash.com/photo-1453873531674-2151bcd01707?auto=format&fit=crop&w=1000&q=85" alt="Полиция">
+   <div class="role-info">
+    <small>ГОСУДАРСТВЕННАЯ СЛУЖБА</small>
+    <h3>ПОЛИЦИЯ</h3>
+    <p>Защищай город и соблюдай закон.</p>
+   </div>
+  </div>
+
+  <div class="role-card">
+   <img src="https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=1000&q=85" alt="Медицина">
+   <div class="role-info">
+    <small>МЕДИЦИНСКАЯ СЛУЖБА</small>
+    <h3>МЕДИЦИНА</h3>
+    <p>Помогай людям и спасай жизни.</p>
+   </div>
+  </div>
+
+  <div class="role-card">
+   <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=85" alt="Бизнес">
+   <div class="role-info">
+    <small>СВОЁ ДЕЛО</small>
+    <h3>БИЗНЕС</h3>
+    <p>Создавай компанию и зарабатывай.</p>
+   </div>
+  </div>
+
+  <div class="role-card">
+   <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1000&q=85" alt="Механик">
+   <div class="role-info">
+    <small>АВТОМОБИЛЬНАЯ СФЕРА</small>
+    <h3>МЕХАНИК</h3>
+    <p>Ремонтируй и улучшай автомобили.</p>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<section class="steps">
+ <div class="section-top">
+  <small>НАЧНИ СВОЮ ИСТОРИЮ</small>
+  <h2>КАК НАЧАТЬ ИГРАТЬ?</h2>
+ </div>
+
+ <div class="steps-grid">
+  <div class="step"><b>01</b><h3>Скачай игру</h3><p>Загрузи установочный файл CRISTALL RP на Android.</p></div>
+  <div class="step"><b>02</b><h3>Установи APK</h3><p>Открой файл и следуй инструкциям установки.</p></div>
+  <div class="step"><b>03</b><h3>Войди в мир</h3><p>Создай персонажа и начни собственную историю.</p></div>
+ </div>
+</section>
+
+<section class="download" id="download">
+ <div class="eyebrow">CRISTALL RP</div>
+ <h2>ТВОЯ ИСТОРИЯ НАЧИНАЕТСЯ ЗДЕСЬ</h2>
+ <p>Приготовься открыть новый мир возможностей. Скоро здесь появится загрузка Android-версии.</p>
+ <a class="btn" href="#download">СКОРО ДОСТУПНО</a>
+</section>
+
+<footer>
+ <div><strong>CRISTALL RP</strong> © 2026</div>
+ <div>Твой мир. Твоя история.</div>
+</footer>
+
+</body>
+</html>
