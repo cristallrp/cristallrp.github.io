@@ -1,51 +1,158 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>CRISTALL RP</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRISTALL RP — Launcher</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030914;font-family:Arial,sans-serif;color:#fff}.screen{position:relative;width:100vw;height:100dvh;background:url('background.png') center center/100% 100% no-repeat;overflow:hidden}.hit{position:absolute;border:0;background:transparent;color:transparent;cursor:pointer;padding:0}.nickname{position:absolute;left:41.5%;top:4.7%;width:28.2%;height:8.5%;border:0;outline:0;background:transparent;color:#fff;font-size:clamp(12px,2.4vw,36px);font-weight:700;padding-left:12%;text-shadow:0 1px 3px #000}.nickname::placeholder{color:#fff}.gear{left:74.2%;top:4.5%;width:5.5%;height:9%}.website{left:81.3%;top:4.4%;width:15.5%;height:9.3%}.server{left:1.6%;top:24.7%;width:27.2%;height:11%;border-radius:12px}.check{left:53.4%;top:80.5%;width:13.5%;height:10.5%}.start{left:69.5%;top:83.2%;width:27.5%;height:10.5%;border-radius:20px}.enb-area{position:absolute;left:69.7%;top:73.8%;width:28.8%;height:8.8%;display:flex;align-items:center;justify-content:space-between;padding:0 2%;background:rgba(3,14,30,.94);border:1px solid #087cff55;border-radius:12px;box-shadow:0 0 15px #087cff33}.enb-title{font-size:clamp(9px,1.3vw,19px);font-weight:700;line-height:1.2}.enb-state{font-size:clamp(9px,1.2vw,17px);color:#c5d8f3;margin-left:auto;margin-right:8px}.switch{position:relative;width:clamp(38px,5vw,78px);height:clamp(20px,3vw,44px);flex-shrink:0}.switch input{opacity:0;width:0;height:0}.slider{position:absolute;inset:0;border-radius:30px;background:#33445d;border:1px solid #7890ae;cursor:pointer;transition:.2s}.slider:before{content:'';position:absolute;width:72%;height:82%;left:5%;top:9%;background:#fff;border-radius:50%;transition:.2s}.switch input:checked+.slider{background:#087cff;box-shadow:0 0 12px #087cff}.switch input:checked+.slider:before{transform:translateX(27%)}.modal{display:none;position:absolute;inset:0;background:#000b;align-items:center;justify-content:center}.modal-box{width:min(360px,85vw);background:#08182c;border:1px solid #168cff;border-radius:12px;padding:20px;box-shadow:0 0 30px #087cff66}.modal-box h2{font-size:17px;margin:0 0 15px}.modal-row{display:flex;justify-content:space-between;align-items:center;margin:15px 0;font-size:13px}.close{width:100%;padding:10px;border:1px solid #36caff;background:#0b3766;color:white;border-radius:7px;font-weight:bold}.note{font-size:11px;color:#a9bdd3;line-height:1.5;margin:12px 0}
-@media (orientation:portrait){.screen{width:100dvh;height:100vw;position:absolute;left:100vw;top:0;transform-origin:top left;transform:rotate(90deg)}}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden}
+body{font-family:Arial,sans-serif;background:#030914;color:white}
+.app{
+ width:100%;height:100%;position:relative;overflow:hidden;
+ background:
+ linear-gradient(90deg,rgba(2,8,19,.96),rgba(2,9,22,.65) 48%,rgba(2,8,18,.2)),
+ linear-gradient(0deg,rgba(2,8,18,.96),transparent 65%),
+ url("background.png") center center/cover no-repeat;
+ padding:2.5vh 3vw;
+}
+.top{height:13%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-size:clamp(20px,3vw,34px);font-weight:900;letter-spacing:3px;color:#fff;text-shadow:0 0 18px #168cff}
+.logo span{color:#168cff}
+.top-right{display:flex;align-items:center;gap:10px}
+button{cursor:pointer;color:white;border:1px solid #168cff;background:#071b32;padding:10px 15px;border-radius:8px;font-weight:bold}
+button:active{transform:scale(.97)}
+.nickname{width:clamp(120px,20vw,230px);background:#071526dd;border:1px solid #168cff;color:white;padding:11px;border-radius:7px;outline:none}
+.main{height:72%;display:grid;grid-template-columns:27% 1fr;gap:2vw}
+.left{display:flex;flex-direction:column;gap:14px}
+.panel{background:rgba(3,14,29,.88);border:1px solid #167bd4;border-radius:12px;padding:14px;box-shadow:0 0 18px #087cff22}
+.small-title{font-size:10px;color:#72baff;letter-spacing:2px;margin-bottom:12px}
+.server{padding:13px;border:1px solid #168cff;background:#09213b;border-radius:8px}
+.server-name{font-weight:bold;font-size:17px}
+.online{font-size:11px;color:#36e6a1;margin-top:7px}
+.count{float:right;color:#9bcfff}
+.right{display:flex;flex-direction:column;justify-content:space-between}
+.hero{padding:4vh 2vw 0}
+.eyebrow{font-size:clamp(12px,1.8vw,20px);letter-spacing:2px;color:#b8dfff;font-weight:bold}
+h1{font-size:clamp(24px,4vw,48px);line-height:1.08;margin-top:12px;text-shadow:0 0 20px #007bff}
+h1 span{color:#48aaff}
+.tagline{margin-top:13px;color:#c5dfff;font-size:clamp(10px,1.3vw,15px);letter-spacing:2px}
+.download{background:rgba(2,12,26,.92);border:1px solid #168cff;border-radius:12px;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ready{grid-column:1/-1;color:#53d9ff;font-weight:bold;font-size:12px;letter-spacing:1px}
+.file{font-size:11px;color:#b8d7f5}
+.bar{height:6px;background:#1a2c40;border-radius:10px;margin-top:8px;overflow:hidden}
+.fill{height:100%;width:0;background:#168cff}
+.actions{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.start{background:linear-gradient(90deg,#087cff,#16baff);border:0;padding:13px 22px;box-shadow:0 0 18px #087cff66}
+.bottom{height:12%;display:flex;align-items:center;justify-content:space-between;color:#7899ba;font-size:10px}
+.modal{display:none;position:absolute;inset:0;background:#000b;align-items:center;justify-content:center;padding:20px}
+.modal-box{width:min(360px,90vw);background:#07182b;border:1px solid #168cff;border-radius:14px;padding:20px}
+.modal-box h2{font-size:18px;margin-bottom:20px}
+.setting{display:flex;align-items:center;justify-content:space-between;margin:16px 0}
+.switch{position:relative;width:52px;height:28px}
+.switch input{opacity:0;width:0;height:0}
+.track{position:absolute;inset:0;background:#293b50;border-radius:30px;cursor:pointer;transition:.2s}
+.track:before{content:"";position:absolute;width:20px;height:20px;left:4px;top:4px;background:white;border-radius:50%;transition:.2s}
+.switch input:checked+.track{background:#087cff}
+.switch input:checked+.track:before{transform:translateX(24px)}
+@media(max-height:430px){
+ .app{padding:1.5vh 2vw}
+ .top{height:12%}
+ .main{height:76%}
+ .hero{padding-top:2vh}
+ .panel{padding:9px}
+ .download{padding:9px;gap:7px}
+ .bottom{height:10%}
+}
 </style>
 </head>
 <body>
-<div class="screen">
- <input class="nickname" id="nickname" maxlength="24" value="Ivan_Petrov" aria-label="Никнейм">
- <button class="hit gear" aria-label="Настройки" onclick="openSettings()"></button>
- <button class="hit website" aria-label="Сайт CRISTALL RP" onclick="window.open('https://cristallrp.github.io/','_blank')"></button>
- <button class="hit server" aria-label="Выбрать сервер Black" onclick="selectServer()"></button>
- <button class="hit check" aria-label="Проверить файлы" onclick="checkFiles()"></button>
- <button class="hit start" aria-label="Начать загрузку" onclick="startDownload()"></button>
- <div class="enb-area">
-  <span class="enb-title">УЛУЧШЕННАЯ<br>ГРАФИКА (ENB)</span>
-  <span class="enb-state" id="enbValue">ВЫКЛ</span>
-  <label class="switch"><input type="checkbox" id="enbToggle"><span class="slider"></span></label>
+<div class="app">
+<header class="top">
+ <div class="logo">CRISTALL <span>RP</span></div>
+ <input class="nickname" id="nickname" value="Ivan_Petrov" maxlength="24" placeholder="Никнейм">
+ <div class="top-right">
+  <button onclick="openSettings()">⚙</button>
+  <button onclick="window.open('https://cristallrp.github.io/','_blank')">САЙТ</button>
  </div>
- <div class="modal" id="settings">
-  <div class="modal-box">
-   <h2>НАСТРОЙКИ CRISTALL RP</h2>
-   <div class="modal-row"><span>Улучшенная графика (ENB)</span><strong id="enbModalValue">ВЫКЛ</strong></div>
-   <div class="modal-row"><span>Переключатель ENB</span><label class="switch"><input type="checkbox" id="enbToggleModal"><span class="slider"></span></label></div>
-   <p class="note">Настройка сохраняется на этом устройстве. Реальное изменение графики подключим вместе с игровым движком.</p>
-   <button class="close" onclick="closeSettings()">ЗАКРЫТЬ</button>
+</header>
+
+<main class="main">
+ <aside class="left">
+  <section class="panel">
+   <div class="small-title">ВАШ ПРОФИЛЬ</div>
+   <div style="font-size:12px;color:#9ccfff">ИГРОВОЙ НИКНЕЙМ</div>
+  </section>
+  <section class="panel">
+   <div class="small-title">ВЫБОР СЕРВЕРА</div>
+   <div class="server">
+    <span class="server-name">BLACK</span>
+    <span class="count">0</span>
+    <div class="online">● ONLINE</div>
+   </div>
+  </section>
+ </aside>
+
+ <section class="right">
+  <div class="hero">
+   <div class="eyebrow">НОВАЯ ИСТОРИЯ НАЧИНАЕТСЯ ЗДЕСЬ</div>
+   <h1>ТВОЙ МИР.<br><span>ТВОИ ПРАВИЛА.</span></h1>
+   <div class="tagline">ПРЕМИАЛЬНЫЙ РЕАЛИЗМ · CRISTALL RP</div>
   </div>
+
+  <div class="download">
+   <div class="ready">● ФАЙЛЫ ГОТОВЫ К ЗАГРУЗКЕ</div>
+   <div class="file">ЛАУНЧЕР <div class="bar"><div class="fill"></div></div></div>
+   <div class="file">ИГРА <div class="bar"><div class="fill"></div></div></div>
+   <div class="actions">
+    <button onclick="checkFiles()">ПРОВЕРКА ФАЙЛОВ</button>
+    <button class="start" onclick="startDownload()">НАЧАТЬ ЗАГРУЗКУ</button>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer class="bottom">
+ <span>CRISTALL RP © 2026</span>
+ <span>ANDROID · VERSION 0.1.0</span>
+</footer>
+
+<div class="modal" id="settings">
+ <div class="modal-box">
+  <h2>НАСТРОЙКИ</h2>
+  <div class="setting">
+   <span>ENB · УЛУЧШЕННАЯ ГРАФИКА</span>
+   <label class="switch">
+    <input type="checkbox" id="enb">
+    <span class="track"></span>
+   </label>
+  </div>
+  <div class="setting"><span>Состояние ENB</span><b id="enbText">ВЫКЛ</b></div>
+  <button onclick="closeSettings()">ЗАКРЫТЬ</button>
  </div>
 </div>
+</div>
+
 <script>
-const nick=document.getElementById('nickname');
-nick.value=localStorage.getItem('cristall_nickname')||'Ivan_Petrov';
-nick.addEventListener('input',()=>localStorage.setItem('cristall_nickname',nick.value));
-const enb=document.getElementById('enbToggle'), enbModal=document.getElementById('enbToggleModal');
-const enbValue=document.getElementById('enbValue'), enbModalValue=document.getElementById('enbModalValue');
-function setEnb(value){enb.checked=value;enbModal.checked=value;enbValue.textContent=value?'ВКЛ':'ВЫКЛ';enbModalValue.textContent=value?'ВКЛ':'ВЫКЛ';localStorage.setItem('cristall_enb',String(value));}
-setEnb(localStorage.getItem('cristall_enb')==='true');
-enb.addEventListener('change',()=>setEnb(enb.checked));enbModal.addEventListener('change',()=>setEnb(enbModal.checked));
+const nickname=document.getElementById('nickname');
+nickname.value=localStorage.getItem('cristall_nick')||'Ivan_Petrov';
+nickname.addEventListener('input',()=>localStorage.setItem('cristall_nick',nickname.value));
+
+const enb=document.getElementById('enb');
+const enbText=document.getElementById('enbText');
+enb.checked=localStorage.getItem('cristall_enb')==='true';
+function updateEnb(){
+ enbText.textContent=enb.checked?'ВКЛ':'ВЫКЛ';
+ localStorage.setItem('cristall_enb',enb.checked);
+}
+enb.addEventListener('change',updateEnb);
+updateEnb();
+
 function openSettings(){document.getElementById('settings').style.display='flex'}
 function closeSettings(){document.getElementById('settings').style.display='none'}
-function selectServer(){alert('Выбран сервер BLACK. Онлайн: 0. Подключение к серверу появится после разработки игры.')}
-function checkFiles(){alert('Проверка игровых файлов будет подключена после добавления файлов игры.')}
-function startDownload(){alert('Файлы игры пока не загружены на сервер проекта. Кнопка загрузки станет рабочей после их публикации.')}
+function checkFiles(){alert('Проверка интерфейса завершена. Файлы игры пока не подключены.')}
+function startDownload(){alert('Загрузка игры пока недоступна: игровые файлы ещё не подключены.')}
 </script>
 </body>
 </html>
